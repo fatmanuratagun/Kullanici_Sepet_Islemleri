@@ -1,0 +1,57 @@
+﻿@model List<Kullanici_Sepet_Islemleri.Models.CartItem>
+
+<h2>Sepetiniz</h2>
+
+@if (!Model.Any())
+{
+    <p>Sepetiniz boş.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Bilgisayar</th>
+                <th>Adet</th>
+                <th>Birim Fiyat</th>
+                <th>Toplam</th>
+            </tr>
+        </thead>
+        <tbody>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Bilgisayar</th>
+                        <th>Resim</th>
+                        <th>Adet</th>
+                        <th>Birim Fiyat</th>
+                        <th>Toplam</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Computer.Name</td>
+                            <td><img src="@item.Computer.ImageUrl" style="height:50px" /></td>
+                            <td>@item.Quantity</td>
+                            <td>@item.Computer.Price.ToString("C")</td>
+                            <td>@((item.Computer.Price * item.Quantity).ToString("C"))</td>
+
+                            <td>
+                                <form asp-action="DeleteToCart" method="post">
+                                    <input type="hidden" name="id" value="@item.Computer.Id" />
+                                    <button type="submit" class="btn btn-danger">Sepetten Çıkar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </tbody>
+    </table>
+}
+
+<br />
+<a asp-action="Index" class="btn btn-primary">Alışverişe Devam Et</a>
