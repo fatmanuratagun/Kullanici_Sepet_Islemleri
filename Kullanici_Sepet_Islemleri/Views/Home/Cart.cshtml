@@ -9,14 +9,6 @@
 else
 {
     <table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>Bilgisayar</th>
-                <th>Adet</th>
-                <th>Birim Fiyat</th>
-                <th>Toplam</th>
-            </tr>
-        </thead>
         <tbody>
             <table class="table table-bordered">
                 <thead>
@@ -35,7 +27,17 @@ else
                         <tr>
                             <td>@item.Computer.Name</td>
                             <td><img src="@item.Computer.ImageUrl" style="height:50px" /></td>
-                            <td>@item.Quantity</td>
+                            <td class="d-flex align-items-center">
+                                <a asp-controller="Sepet" asp-action="MiktarAzalt" asp-route-id="@item.Computer.Id" class="btn btn-sm btn-danger">
+                                    <b>-</b>
+                                </a>
+
+                                <span class="mx-3 fw-bold fs-5">@item.Quantity</span>
+
+                                <a asp-controller="Sepet" asp-action="MiktarArttir" asp-route-id="@item.Computer.Id" class="btn btn-sm btn-success">
+                                    <b>+</b>
+                                </a>
+                            </td>
                             <td>@item.Computer.Price.ToString("C")</td>
                             <td>@((item.Computer.Price * item.Quantity).ToString("C"))</td>
 

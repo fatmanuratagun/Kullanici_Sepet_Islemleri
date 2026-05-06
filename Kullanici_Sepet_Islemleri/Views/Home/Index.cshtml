@@ -4,20 +4,32 @@
 
 @model List<Computer>
 
-<h2>Bilgisayarlar</h2>
-<div class="computer-list">
+<h2 class="mb-4">Bilgisayarlar</h2>
+
+<div class="row computer-list">
     @foreach (var pc in Model)
     {
-        <div class="computer-item" style="border:1px solid #ccc; padding:10px; margin:10px;">
-            <img src="@pc.ImageUrl" alt="@pc.Name" width="250" />
-            <h3>@pc.Name</h3>
-            <p>@pc.Description</p>
-            <strong>@pc.Price.ToString("C")</strong>
-            <form asp-action="AddToCart" method="post">
-                <input type="hidden" name="id" value="@pc.Id" />
-                <button type="submit">Sepete Ekle</button>
-            </form>
+        <div class="col-md-6 col-lg-4 mb-4">
+
+            <div class="computer-item d-flex flex-column h-100 text-center" style="border:1px solid #ccc; padding:15px; border-radius:10px; background-color: #fff;">
+
+                <img src="@pc.ImageUrl" alt="@pc.Name" class="img-fluid mx-auto mb-3" style="max-height: 200px; object-fit: contain;" />
+
+                <h3 class="fw-bold">@pc.Name</h3>
+                <p class="text-muted">@pc.Description</p>
+
+                <h4 class="mt-auto text-success fw-bold mb-3">@pc.Price.ToString("C")</h4>
+
+                <form asp-action="AddToCart" method="post">
+                    <input type="hidden" name="id" value="@pc.Id" />
+                    <button type="submit" class="btn btn-primary w-100 fw-bold">Sepete Ekle</button>
+                </form>
+
+            </div>
         </div>
     }
 </div>
-<a asp-action="Cart">Sepete Git</a>
+
+<div class="mt-4">
+    <a asp-action="Cart" class="btn btn-success btn-lg">Sepete Git</a>
+</div>
